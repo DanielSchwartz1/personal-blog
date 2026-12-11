@@ -14,8 +14,7 @@
     "dev:drafts": "SHOW_DRAFTS=1 astro dev",
     "build": "astro build",
     "preview": "astro build && astro preview --host 0.0.0.0 --port 4321",
-    "check": "astro check",
-    "import:wordpress": "node scripts/import-wordpress.mjs"
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -27,9 +26,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "fast-xml-parser": "^5.12.1",
-    "turndown": "^7.2.5",
-    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^6.0.3"
   }
 }

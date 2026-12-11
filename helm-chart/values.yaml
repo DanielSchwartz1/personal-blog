@@ -23,8 +23,10 @@ ingress:
     - blog.schwartzdaniel.com
 
 resources:
+  # Whole-core CPU limit: a fractional limit throttles nginx during short
+  # bursts (opengrep no-fractional-cpu-limits). The request stays small.
   limits:
-    cpu: 200m
+    cpu: 1000m
     memory: 128Mi
   requests:
     cpu: 50m

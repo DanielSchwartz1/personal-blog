@@ -115,11 +115,7 @@ manually (Actions → Build and Push Blog → Run workflow).
 
 ## WordPress import
 
-`scripts/import-wordpress.mjs` converted the WordPress export into post folders
-(already done; kept for reference):
-
-```bash
-node scripts/import-wordpress.mjs export.xml ../blog.schwartzdaniel.com-forgejo-content/published
-```
+The posts were converted from the WordPress export once. The import script is
+archived in the private content repo (`tools/import-wordpress.mjs`), not here.
 
 `scripts/make-og-image.mjs` regenerates `public/og-default.png`.
