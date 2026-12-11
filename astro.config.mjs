@@ -5,10 +5,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { SITE } from './src/config.ts';
 
-// Posts live outside this (public) repo. CONTENT_DIR points at a folder with
-// `published/` and `draft/` in it — by default ./content, which is
-// git-ignored here. Locally, symlink it to your clone of the private content
-// repo; the Forgejo pipeline copies only `published/` into it.
+// Posts are not part of this repo. CONTENT_DIR points at a folder with
+// `published/` and `draft/` in it — by default ./content (git-ignored).
 const contentDir = path.resolve(process.env.CONTENT_DIR ?? './content');
 
 export default defineConfig({
@@ -30,7 +28,7 @@ export default defineConfig({
   },
   vite: {
     server: {
-      // Allow reading posts through a symlinked ./content folder.
+      // Allow reading posts when ./content is a link to another folder.
       fs: { allow: ['.', fs.existsSync(contentDir) ? fs.realpathSync(contentDir) : contentDir] },
     },
   },

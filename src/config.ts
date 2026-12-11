@@ -22,8 +22,11 @@ export const SITE = {
   // Photography site, mentioned on the About page.
   photosSite: 'https://photos.schwartzdaniel.com',
   // Shown on the About page only.
-  links: [{ label: 'GitHub', href: 'https://github.com/DanielSchwartz1' }],
-  // Legal pages are copied in by the Forgejo pipeline (private repo).
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielschwartz1/' },
+    { label: 'GitHub', href: 'https://github.com/DanielSchwartz1' },
+  ],
+  // Legal pages are added at build time (not part of this repo).
   legal: [
     { label: 'Impressum', href: '/impressum.html' },
     { label: 'Privacy', href: '/dataprivacy.html' },

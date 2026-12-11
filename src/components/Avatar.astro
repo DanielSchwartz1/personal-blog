@@ -1,8 +1,6 @@
 ---
-// Round portrait. The photo lives ONLY in the private content repo:
-// <content repo>/about/portrait.jpg|png|webp -> ./content/about/ here
-// (symlink locally, copied by the Forgejo pipeline). Without one, a monogram
-// placeholder is shown. Astro re-encodes it to WebP and drops all EXIF data.
+// Round portrait from content/about/portrait.jpg|png|webp (not part of this
+// repo). Without one, a monogram placeholder is shown. Astro re-encodes it to WebP and drops all EXIF data.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { SITE } from '../config';

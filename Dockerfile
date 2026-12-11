@@ -1,6 +1,6 @@
 # ---- Build: Markdown posts -> static HTML ---------------------------------
-# The Forgejo pipeline puts the private posts into content/published/ before
-# building. draft/ is never copied in, and .dockerignore excludes it too.
+# Posts are placed in content/published/ before building. draft/ is never
+# part of the build context (.dockerignore excludes it too).
 FROM node:24-alpine AS build
 WORKDIR /app
 

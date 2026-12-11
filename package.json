@@ -4,16 +4,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "astro dev --host 0.0.0.0 --port 4321",
-    "start:drafts": "SHOW_DRAFTS=1 astro dev --host 0.0.0.0 --port 4321",
-    "start:bg": "SHOW_DRAFTS=1 astro dev --background --host 0.0.0.0 --port 4321",
-    "stop": "astro dev stop",
-    "status": "astro dev status",
-    "logs": "astro dev logs --follow",
     "dev": "astro dev",
     "dev:drafts": "SHOW_DRAFTS=1 astro dev",
     "build": "astro build",
-    "preview": "astro build && astro preview --host 0.0.0.0 --port 4321",
+    "preview": "astro build && astro preview",
     "check": "astro check"
   },
   "dependencies": {

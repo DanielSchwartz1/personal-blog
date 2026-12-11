@@ -1,7 +1,6 @@
 # Apply once:  kubectl apply -f argocd/application.yaml
-# The image itself is built by the private Forgejo content repo and pushed to
-# Harbor; Image Updater notices the new digest and redeploys. Nothing is ever
-# committed back to this (public) repo.
+# Image Updater notices a new image digest in the registry and redeploys.
+# Nothing is committed back to this repo.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

@@ -2,7 +2,6 @@ fullname: personal-blog
 replicaCount: 1
 
 image:
-  # Built and pushed by the private Forgejo content repo's pipeline.
   # ArgoCD Image Updater tracks the digest of this tag and redeploys.
   repository: harbor.schwartzdaniel.de/private/personal-blog
   tag: latest
@@ -24,7 +23,7 @@ ingress:
 
 resources:
   # Whole-core CPU limit: a fractional limit throttles nginx during short
-  # bursts (opengrep no-fractional-cpu-limits). The request stays small.
+  # bursts. The request stays small.
   limits:
     cpu: 1000m
     memory: 128Mi
