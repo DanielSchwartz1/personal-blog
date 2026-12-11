@@ -1,0 +1,41 @@
+fullname: personal-blog
+replicaCount: 1
+
+image:
+  # Built and pushed by the private Forgejo content repo's pipeline.
+  # ArgoCD Image Updater tracks the digest of this tag and redeploys.
+  repository: harbor.schwartzdaniel.de/private/personal-blog
+  tag: latest
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: harbor-pull-secret
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  className: nginx
+  clusterIssuer: letsencrypt-production
+  tlsSecretName: personal-blog-tls
+  hosts:
+    - blog.schwartzdaniel.com
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 32Mi
+
+probes:
+  liveness:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 60
+  readiness:
+    path: /
+    initialDelaySeconds: 3
+    periodSeconds: 30

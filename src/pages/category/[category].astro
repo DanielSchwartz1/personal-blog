@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, getCategories, slugify } from '../../lib/posts';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return getCategories(posts).map((c) => ({ params: { category: c.slug }, props: { name: c.name } }));
+}
+
+const { category } = Astro.params;
+const { name } = Astro.props;
+const list = (await getPosts()).filter((p) => p.data.categories.some((c) => slugify(c) === category));
+const n = `${list.length} ${list.length === 1 ? 'post' : 'posts'}`;
+const description = `${n} about ${name} by ${SITE.author.name}: ${list
+  .slice(0, 3)
+  .map((p) => p.data.title)
+  .join(', ')}.`.slice(0, 300);
+---
+
+<Base
+  title={`${name} articles`}
+  description={description}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${name} articles`,
+    url: `${SITE.url}/category/${category}/`,
+    isPartOf: { '@type': 'Blog', name: SITE.title, url: SITE.url + '/' },
+  }}
+>
+  <h1 class="page-title">Posts about {name}</h1>
+  <p class="page-sub">{n} · <a href="/categories/">all categories</a></p>
+  <PostList posts={list} />
+</Base>

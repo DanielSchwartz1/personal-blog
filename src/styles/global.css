@@ -1,0 +1,277 @@
+/* ---------- Design tokens ----------
+   Same palette as photos.schwartzdaniel.com (photo-website/app/style.css):
+   warm off-white, near-black text and accent, soft pastel blobs. Light only. */
+:root {
+  --bg: #faf8f5;
+  --surface: rgba(255, 255, 255, 0.55);
+  --surface-solid: #eeece7;
+  --text: #171614;
+  --muted: #7a7772;
+  --rule: rgba(0, 0, 0, 0.1);
+  --accent: #171614;
+  --on-accent: #faf8f5;
+  --peach: #ffd7b0;
+  --blue: #bcd8ff;
+  --mint: #cdf0d8;
+  --code-bg: #f3f1ec;
+
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  color-scheme: light;
+}
+
+/* Decorative pastel blobs, as on the photo site */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-decor .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  will-change: transform;
+  animation: drift 26s ease-in-out infinite;
+}
+.blob-1 {
+  width: 46vw;
+  height: 46vw;
+  top: -14vw;
+  left: -10vw;
+  background: radial-gradient(circle, var(--peach), transparent 70%);
+}
+.blob-2 {
+  width: 38vw;
+  height: 38vw;
+  bottom: -16vw;
+  right: -8vw;
+  background: radial-gradient(circle, var(--blue), transparent 70%);
+  animation-delay: -9s;
+}
+.blob-3 {
+  width: 30vw;
+  height: 30vw;
+  top: 30%;
+  left: 55%;
+  background: radial-gradient(circle, var(--mint), transparent 70%);
+  animation-delay: -17s;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3vw, 2vw) scale(1.06);
+  }
+  66% {
+    transform: translate(-2vw, 3vw) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-decor .blob {
+    animation: none;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Reading text is serif; navigation, dates and labels are sans. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 22, 20, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--peach);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  z-index: 10;
+}
+
+/* ---------- Layout: one centered reading column ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2rem;
+}
+
+.site-footer {
+  margin-top: 5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--text);
+}
+
+.page-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.page-sub {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.page-sub a {
+  color: var(--muted);
+}
+
+/* ---------- Article text ---------- */
+.prose > * + * {
+  margin-top: 1.2em;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 2em 0 0;
+}
+.prose h2 {
+  font-size: 1.55rem;
+}
+.prose h3 {
+  font-size: 1.3rem;
+}
+.prose h4 {
+  font-size: 1.1rem;
+}
+.prose li + li {
+  margin-top: 0.25em;
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem auto;
+}
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--text);
+  font-style: italic;
+}
+.prose hr {
+  border: 0;
+  text-align: center;
+  margin: 2.5rem 0;
+}
+.prose hr::after {
+  content: '* * *';
+  color: var(--muted);
+  letter-spacing: 0.5em;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.prose th {
+  border-bottom: 1px solid var(--text);
+}
+
+/* Code */
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--code-bg);
+}
+.prose pre {
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.prose pre code {
+  font-size: 0.82em;
+}
+.astro-code {
+  background-color: var(--code-bg) !important;
+}

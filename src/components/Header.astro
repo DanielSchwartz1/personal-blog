@@ -1,0 +1,68 @@
+---
+import Avatar from './Avatar.astro';
+import { SITE } from '../config';
+
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Posts', href: '/', active: path === '/' },
+  { label: 'Categories', href: '/categories/', active: path.startsWith('/categor') },
+  { label: 'About', href: '/about/', active: path === '/about/' },
+];
+---
+
+<header class="site-header">
+  <a href="/" class="brand">
+    <Avatar size={44} />
+    <span>{SITE.author.name}</span>
+  </a>
+  <nav aria-label="Main">
+    {nav.map((n) => <a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>)}
+    <a href={SITE.mainSite} class="ext">schwartzdaniel.com</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-sans);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+  .ext::after {
+    content: ' ↗';
+    font-size: 0.85em;
+  }
+</style>

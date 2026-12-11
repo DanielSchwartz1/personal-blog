@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------
+# PRIVATE: posts, drafts, portrait and the WordPress export live
+# only in the Forgejo content repo. Never commit them here.
+# ---------------------------------------------------------------
+content
+published/
+draft/
+wordpress-export/
+# the portrait lives in content/about/ (private repo); never in src/
+src/assets/portrait.*
+public/impressum.html
+public/dataprivacy.html
+
+# build output / dependencies
+dist/
+.astro/
+node_modules/
+
+# local
+.env
+.env.*
+.DS_Store
+.claude/

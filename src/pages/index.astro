@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, getCategories } from '../lib/posts';
+import { SITE } from '../config';
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE.title,
+  url: SITE.url + '/',
+  description: SITE.description,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: SITE.author.url,
+    jobTitle: SITE.role,
+    sameAs: [SITE.mainSite, SITE.photosSite, ...SITE.links.map((l) => l.href)],
+  },
+  blogPost: posts.slice(0, 20).map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `${SITE.url}/${p.slug}/`,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+---
+
+<Base title={SITE.title} description={SITE.description} jsonLd={jsonLd}>
+  <p class="intro">{SITE.intro}</p>
+
+  {posts.length > 0 ? <PostList posts={posts} /> : <p>No posts yet.</p>}
+
+  <p class="filed">
+    Filed under:
+    {
+      categories.map((c, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={`/category/${c.slug}/`}>{c.name}</a>
+        </>
+      ))
+    }
+  </p>
+</Base>
+
+<style>
+  .intro {
+    margin: 0 0 3rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .filed {
+    margin-top: 3rem;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+</style>

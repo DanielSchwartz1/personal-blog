@@ -1,0 +1,172 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
+import { getPosts, formatDate, isoDate, slugify, type Post } from '../lib/posts';
+import { SITE } from '../config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.slug },
+    // posts are newest first: "newer" is the one before, "older" the one after
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const url = `${SITE.url}/${post.slug}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated ?? data.date).toISOString(),
+  url,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': data.canonical ?? url },
+  author: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url },
+  publisher: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url },
+  inLanguage: 'en',
+  articleSection: data.categories,
+  keywords: data.tags.join(', '),
+  wordCount: (post.body ?? '').split(/\s+/).length,
+  image: data.cover
+    ? new URL((await getImage({ src: data.cover, width: Math.min(data.cover.width, 1200), format: 'jpeg', quality: 85 })).src, SITE.url).href
+    : `${SITE.url}/og-default.png`,
+};
+---
+
+<Base
+  title={data.title}
+  description={data.description}
+  type="article"
+  image={data.cover}
+  imageAlt={data.coverAlt}
+  published={data.date}
+  modified={data.updated}
+  tags={data.tags}
+  section={data.categories[0]}
+  canonical={data.canonical}
+  noindex={data.noindex || post.isDraft}
+  jsonLd={jsonLd}
+>
+  <article>
+    {post.isDraft && <p class="draft-note">Draft: only visible in the local draft preview, never published.</p>}
+
+    <header class="post-head">
+      <h1 class="page-title">{data.title}</h1>
+      <p class="page-sub">
+        <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+        {' · '}
+        {
+          data.categories.map((c, i) => (
+            <>
+              {i > 0 && ', '}
+              <a href={`/category/${slugify(c)}/`}>{c}</a>
+            </>
+          ))
+        }
+        {' · '}
+        {post.readingMinutes} min read
+        {
+          data.updated && (
+            <>
+              <br />
+              Last updated <time datetime={isoDate(data.updated)}>{formatDate(data.updated)}</time>
+            </>
+          )
+        }
+      </p>
+    </header>
+
+    {
+      data.cover && (
+        <figure class="cover">
+          <Image src={data.cover} alt={data.coverAlt ?? ''} widths={[680, 1360]} sizes="(max-width: 720px) 100vw, 680px" loading="eager" fetchpriority="high" />
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <aside class="author">
+    <Avatar size={56} />
+    <p>
+      Written by <a href="/about/">{SITE.author.name}</a>, {SITE.role}.
+      More at <a href={SITE.mainSite}>schwartzdaniel.com</a>.
+    </p>
+  </aside>
+
+  <nav class="more" aria-label="More posts">
+    {
+      older && (
+        <p>
+          Older: <a href={`/${older.slug}/`} rel="prev">{older.data.title}</a>
+        </p>
+      )
+    }
+    {
+      newer && (
+        <p>
+          Newer: <a href={`/${newer.slug}/`} rel="next">{newer.data.title}</a>
+        </p>
+      )
+    }
+    <p><a href="/">All posts</a></p>
+  </nav>
+</Base>
+
+<style>
+  .draft-note {
+    padding: 0.6rem 0.9rem;
+    background: color-mix(in srgb, var(--peach) 45%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+  .post-head {
+    margin-bottom: 2.25rem;
+  }
+  .cover {
+    margin: 0 0 2.25rem;
+  }
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .author p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .more {
+    margin-top: 2rem;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .more p {
+    margin: 0 0 0.4rem;
+  }
+</style>

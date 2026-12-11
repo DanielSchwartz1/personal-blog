@@ -1,0 +1,34 @@
+# Apply once:  kubectl apply -f argocd/application.yaml
+# The image itself is built by the private Forgejo content repo and pushed to
+# Harbor; Image Updater notices the new digest and redeploys. Nothing is ever
+# committed back to this (public) repo.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: personal-blog
+  namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: blog=harbor.schwartzdaniel.de/private/personal-blog:latest
+    argocd-image-updater.argoproj.io/blog.helm.image-name: image.repository
+    argocd-image-updater.argoproj.io/blog.helm.image-tag: image.tag
+    argocd-image-updater.argoproj.io/blog.update-strategy: digest
+    argocd-image-updater.argoproj.io/write-back-method: argocd
+    argocd-image-updater.argoproj.io/pull-policy: Always
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DanielSchwartz1/personal-blog.git
+    targetRevision: HEAD
+    path: helm-chart
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: portfolio-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

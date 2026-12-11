@@ -1,0 +1,4 @@
+apiVersion: v2
+name: personal-blog
+description: Static blog (Astro build served by unprivileged nginx)
+version: 0.1.0

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
+import { SITE } from '../config';
+---
+
+<Base
+  title="About"
+  description={`About ${SITE.author.name}, ${SITE.role}. ${SITE.bio}`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE.author.name,
+      jobTitle: SITE.role,
+      url: SITE.author.url,
+      sameAs: [SITE.mainSite, SITE.photosSite, ...SITE.links.map((l) => l.href)],
+    },
+  }}
+>
+  <div class="about">
+    <Avatar size={160} />
+    <div>
+      <h1 class="page-title">About me</h1>
+      <p class="prose-p">I'm {SITE.author.name}, {SITE.role}. {SITE.bio}</p>
+      <p class="prose-p">
+        Away from the terminal I enjoy taking photos. You can see some of them on <a href={SITE.photosSite}>photos.schwartzdaniel.com</a>.
+      </p>
+      <p class="prose-p">
+        More about me on <a href={SITE.mainSite}>schwartzdaniel.com</a>.
+        {
+          SITE.links.map((l, i) => (
+            <>
+              {i === 0 ? ' Elsewhere: ' : ' · '}
+              <a href={l.href} rel="me">
+                {l.label}
+              </a>
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .prose-p {
+    margin: 0 0 1rem;
+  }
+  @media (max-width: 560px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

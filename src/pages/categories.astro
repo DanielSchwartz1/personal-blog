@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, getCategories } from '../lib/posts';
+import { SITE } from '../config';
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+---
+
+<Base title="Categories" description={`All topics ${SITE.author.name} writes about: ${categories.map((c) => c.name).join(', ')}.`}>
+  <h1 class="page-title">Categories</h1>
+  <ul class="cats">
+    {
+      categories.map((c) => (
+        <li>
+          <a href={`/category/${c.slug}/`}>{c.name}</a> <span>{c.count}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .cats {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .cats li {
+    padding: 0.35rem 0;
+    break-inside: avoid;
+  }
+  .cats a {
+    font-size: 1.1rem;
+  }
+  .cats span {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
