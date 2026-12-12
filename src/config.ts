@@ -3,12 +3,12 @@ export const SITE = {
   url: 'https://blog.schwartzdaniel.com',
   title: 'Daniel Schwartz',
   // Used on the About page and in the author line under each post.
-  role: 'Site Reliability Engineer',
+  role: 'SRE & Operations Manager',
   description:
     'Notes on network analysis, packet captures, automation and running reliable systems — written by Daniel Schwartz.',
-  bio: 'I write about the things I debug, build and automate: networks, packet captures, Kubernetes and the tooling around them.',
+  bio: 'I write about the things I debug, build and automate...and the tooling around them.',
   // First lines on the home page.
-  intro: "Hi, I'm Daniel. I write about networks, packet captures, automation and running reliable systems — mostly things I had to figure out the hard way.",
+  intro: "Hi, I'm Daniel. I write about the things I debug, build and automate...and the tooling around them. ",
   author: {
     name: 'Daniel Schwartz',
     // Used in structured data (JSON-LD) as the author's profile page.
